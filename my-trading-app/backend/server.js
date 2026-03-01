@@ -24,6 +24,7 @@ const kc = new KiteConnect.KiteConnect({
   api_key: process.env.ZERODHA_API_KEY || "",
 });
 
+
 // ✅ Checksum Generator (From your working code)
 function generateChecksum(request_token) {
   const data = (process.env.ZERODHA_API_KEY || "") + request_token + (process.env.ZERODHA_API_SECRET || "");
@@ -69,6 +70,7 @@ app.get("/zerodha/callback", async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+
 
 // 3. Place Order (Called by your frontend's Stop-Loss logic)
 app.post("/api/place-order", async (req, res) => {
